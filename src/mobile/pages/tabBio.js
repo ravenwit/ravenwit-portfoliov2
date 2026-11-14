@@ -102,13 +102,7 @@ export function renderTabBio(container, onNavigateTab) {
                 </div>
                 <div class="mobile-text-card">
                     <p class="mobile-bio-lead">
-                        Passionate physics student and computational systems architect driven by a boundless sense of wonder about the universe, from category theory and holographic duality to quantum many-body physics.
-                    </p>
-                    <p>
-                        I have been writing code since age 13, when I discovered computers could build autonomous systems rather than just running static software. That curiosity began with custom tools in Visual Basic 6.0 and extended across Linux server administration, network routing, and security, eventually converging with my passion for physics and higher mathematics.
-                    </p>
-                    <p>
-                        Currently establishing research expertise in <strong>quantum error correction</strong>, <strong>tensor networks</strong>, and <strong>neural operator architectures</strong> to bridge rigorous theoretical formulations with high-performance computational models.
+                        Meet Shakir Ahmed aka ravenwit, a passionate physics student driven by a boundless sense of wonder and curiosity about the world, from music and movies to category theory and holographic principle. I am a versatile and enthusiastic learner, always eager to explore new topics and expand my horizons, which motivates me to challenge presumptions and approach problems from several perspectives.
                     </p>
                 </div>
             </div>

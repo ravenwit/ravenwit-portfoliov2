@@ -7,7 +7,7 @@ const responses = {
             test: /(who are you|what is this|about)/i,
             responses: [
                 "I am the portfolio daemon. I manage the underlying topological processes. You are viewing the frontend projection of Shakir Ahmed's nodes.",
-                "System Daemon v2.1. Observing user interactions. Querying identity: Shakir is a Creative Software Engineer."
+                "System Daemon v2.1. Observing user interactions..."
             ]
         },
         {
