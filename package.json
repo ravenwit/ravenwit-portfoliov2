@@ -7,7 +7,9 @@
     "dev": "vite",
     "build:qucontext": "cd \"Resources/quantum learning journey\" && npm run build && mkdir -p ../../public/qucontext && cp dist/index.html ../../public/qucontext/index.html && cp dist/index.html ../../public/qucontext.html",
     "build:tauism": "cd \"Resources/Tauism\" && npm run build && mkdir -p ../../public/tauism && cp dist/index.html ../../public/tauism/index.html && cp dist/index.html ../../public/tauism.html",
-    "build": "npm run build:qucontext && npm run build:tauism && vite build",
+    "build:criticality": "cd \"Resources/Criticality\" && npm run build && rm -rf ../../public/criticality && mkdir -p ../../public/criticality && cp -R dist/. ../../public/criticality/ && cp dist/index.html ../../public/criticality.html",
+    "build:kalalimbo": "cd \"Resources/KalaLimbo\" && VITE_BASE_PATH=/kalalimbo/ npm run build && rm -rf ../../public/kalalimbo && mkdir -p ../../public/kalalimbo && cp -R dist/. ../../public/kalalimbo/ && cp dist/index.html ../../public/kalalimbo.html",
+    "build": "npm run build:qucontext && npm run build:tauism && npm run build:criticality && npm run build:kalalimbo && vite build",
     "preview": "vite preview"
   },
   "dependencies": {

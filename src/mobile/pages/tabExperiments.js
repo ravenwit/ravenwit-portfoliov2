@@ -104,9 +104,9 @@ export function renderTabExperiments(container, onNavigateTab) {
                     </div>
                     <h3 class="sim-card-title">${sim.title}</h3>
                     <p class="sim-card-desc">${sim.desc}</p>
-                    <button class="mobile-action-btn secondary sim-launch-btn" data-url="${sim.file}" data-title="${sim.title}">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                        <span>LAUNCH EXPERIMENT</span>
+                    <button class="mobile-action-btn secondary sim-launch-btn" data-url="${sim.file}" data-title="${sim.title}" data-open-newtab="${sim.openInNewTab ? 'true' : 'false'}">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${sim.openInNewTab ? '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>' : '<polygon points="5 3 19 12 5 21 5 3"></polygon>'}</svg>
+                        <span>${sim.openInNewTab ? 'OPEN FULL LAB' : 'LAUNCH EXPERIMENT'}</span>
                     </button>
                 </div>
             `;
@@ -123,8 +123,8 @@ export function renderTabExperiments(container, onNavigateTab) {
         activeSimUrl = url;
         activeSimTitle = title;
         if (titleEl) titleEl.innerText = title;
-        iframeEl.src = url;
         modalEl.style.display = 'flex';
+        iframeEl.src = url;
     };
 
     const closeSimulation = () => {
@@ -148,7 +148,13 @@ export function renderTabExperiments(container, onNavigateTab) {
         btn.onclick = () => {
             const url = btn.getAttribute('data-url');
             const title = btn.getAttribute('data-title');
-            if (url) openSimulation(url, title);
+            const openNewTab = btn.getAttribute('data-open-newtab') === 'true';
+            if (!url) return;
+            if (openNewTab) {
+                window.open(url, '_blank', 'noopener');
+            } else {
+                openSimulation(url, title);
+            }
         };
     });
 

@@ -5,7 +5,15 @@
   <title>Redirecting...</title>
   <script>
     const path = window.location.pathname;
-    if (path.includes('/qucontext')) {
+    if (path.startsWith('/criticality/docs')) {
+      window.location.replace('/criticality/docs/');
+    } else if (path.startsWith('/criticality')) {
+      window.location.replace('/criticality/');
+    } else if (path.startsWith('/kalalimbo')) {
+      window.location.replace('/kalalimbo/');
+    } else if (path.startsWith('/tauism')) {
+      window.location.replace('/tauism/');
+    } else if (path.includes('/qucontext')) {
       window.location.replace('/qucontext/');
     } else {
       window.location.replace('/');

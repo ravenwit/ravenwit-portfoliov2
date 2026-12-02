@@ -3282,6 +3282,8 @@ canvas {
     overflow-x: hidden;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    grid-auto-rows: max-content;
+    align-content: start;
     gap: 20px;
     padding: 28px 48px 150px 48px; /* 150px buffer guarantees 56px clear breathing room above dock */
     max-width: 1720px;
@@ -3398,7 +3400,7 @@ canvas {
     line-height: 1.55;
     color: rgba(255, 255, 255, 0.65);
     margin: 0;
-    flex: 1;
+    flex: 1 0 auto;
 }
 
 .playground-card-footer {
@@ -3409,6 +3411,7 @@ canvas {
     padding-top: 12px;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
     gap: 8px;
+    flex-shrink: 0;
 }
 
 .playground-category-pill {

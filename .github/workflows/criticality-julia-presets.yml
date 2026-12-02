@@ -1,0 +1,59 @@
+name: Compute Criticality Julia Presets (IsingPhaseSim.jl)
+
+on:
+  push:
+    paths:
+      - 'Resources/Criticality/julia/**'
+      - '.github/workflows/criticality-julia-presets.yml'
+  workflow_dispatch:
+    inputs:
+      n_therm:
+        description: 'Thermalization sweeps per temperature point'
+        required: false
+        default: '220'
+        type: string
+      n_measure:
+        description: 'Measurement sweeps per temperature point (Swendsen-Wang)'
+        required: false
+        default: '450'
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  compute-presets:
+    name: Verify IsingPhaseSim.jl & Generate Web Presets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Julia 1.10 (LTS)
+        uses: julia-actions/setup-julia@v2
+        with:
+          version: '1.10'
+
+      - name: Run IsingPhaseSim.jl Physics Verification Suite
+        working-directory: Resources/Criticality/julia/test
+        run: julia --threads=auto runtests.jl
+
+      - name: Compute High-Precision Multi-Size Swendsen-Wang Presets
+        env:
+          CRITICALITY_N_THERM: ${{ inputs.n_therm || '220' }}
+          CRITICALITY_N_MEASURE: ${{ inputs.n_measure || '450' }}
+        run: julia --threads=auto Resources/Criticality/julia/scripts/generate_web_presets.jl
+
+      - name: Sync Presets to Public Bundle & Commit Changes
+        run: |
+          mkdir -p public/criticality/data/presets
+          cp Resources/Criticality/public/data/presets/presets.json public/criticality/data/presets/presets.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Resources/Criticality/public/data/presets/presets.json public/criticality/data/presets/presets.json
+          if git diff --staged --quiet; then
+            echo "No preset changes to commit."
+          else
+            git commit -m "chore(criticality): regenerate IsingPhaseSim.jl presets in cloud [skip ci]"
+            git push
+          fi

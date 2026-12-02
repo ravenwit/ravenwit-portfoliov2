@@ -46,7 +46,9 @@ export class TerminalController {
                     "chat": (args) => cmdChat(args, this),
                     "hexdump": (args) => cmdHexdump(args, this),
                     "whoami": this.cmdWhoami.bind(this),
-                    "tauism": this.cmdTauism.bind(this)
+                    "tauism": this.cmdTauism.bind(this),
+                    "criticality": this.cmdCriticality.bind(this),
+                    "kalalimbo": this.cmdKalalimbo.bind(this)
                 }
             }
         };
@@ -372,6 +374,8 @@ export class TerminalController {
   hexdump     Read memory ranges
   whoami      Display system insignia
   tauism      3D manifold explorer based on Frenet–Serret frames
+  criticality Statistical mechanics, Monte Carlo & RG laboratory
+  kalalimbo   21- & 17-tine kalimba tabs, YIN DSP & practice studio
   clear       Clear terminal output
   sudo        Elevate privileges
   help        Show this message`;
@@ -385,6 +389,16 @@ export class TerminalController {
     cmdTauism() {
         window.open('https://tauism-941215853460.us-west1.run.app/', '_blank');
         return 'Opening Tauism - 3D Manifold Explorer...';
+    }
+
+    cmdCriticality() {
+        window.open('/criticality/', '_blank', 'noopener');
+        return 'Opening Criticality v2 — Statistical Mechanics & Renormalization Group Lab...';
+    }
+
+    cmdKalalimbo() {
+        window.open('/kalalimbo/', '_blank', 'noopener');
+        return 'Opening KalaLimbo — 21- & 17-Tine Kalimba Tabs & Practice Studio...';
     }
 
     cmdLs(args) {

@@ -44,6 +44,16 @@ export const SIMULATION_EXPERIMENTS = [
         tag: 'QED // CROSS SECTION'
     },
     {
+        id: 'criticality',
+        title: 'Criticality: Statistical Mechanics & RG Lab',
+        category: 'STAT MECH & RG',
+        subtitle: 'Multi-lattice Monte Carlo, cluster percolation & renormalization group',
+        desc: 'Full-screen statistical mechanics laboratory powered by IsingPhaseSim.jl presets and dual Web Workers—featuring 7 Monte Carlo algorithms, 4 lattice geometries, S(q) FFT correlations, FSS collapse, and Docs reader.',
+        file: '/criticality/',
+        tag: 'MONTE CARLO // FSS // RENORMALIZATION',
+        openInNewTab: true
+    },
+    {
         id: 'tauism',
         title: 'Tauism: Fiber Bundle Manifold Lab',
         category: 'TOPOLOGY',
@@ -131,6 +141,16 @@ export const SIMULATION_EXPERIMENTS = [
         desc: 'Continuous Morlet wavelet spatial decomposition applied directly across curved Riemannian coordinates.',
         file: '/vfs/visuals/wavelet cnn torus.html',
         tag: 'WAVELET // RIEMANNIAN'
+    },
+    {
+        id: 'kalalimbo',
+        title: 'KalaLimbo: Kalimba Tabs & Practice Studio',
+        category: 'AUDIO & DSP',
+        subtitle: 'Client-side MIDI & mono-audio pitch transcription for 21- and 17-tine kalimbas',
+        desc: '100% local kalimba studio converting MIDI and monophonic audio via a YIN Web Worker into playable 21- & 17-tine tabs—with a falling-note highway, virtual tines, keyboard bindings, and real-time microphone practice.',
+        file: '/kalalimbo/',
+        tag: 'WEB AUDIO // YIN DSP // MIDI',
+        openInNewTab: true
     }
 ];
 
@@ -156,7 +176,7 @@ function renderPlaygroundGrid() {
         : SIMULATION_EXPERIMENTS.filter(exp => exp.category === activeCategory);
 
     gridEl.innerHTML = filtered.map((exp, idx) => `
-        <div class="playground-card" data-sim-id="${exp.id}" data-sim-file="${exp.file}">
+        <div class="playground-card" data-sim-id="${exp.id}" data-sim-file="${exp.file}" data-open-newtab="${exp.openInNewTab ? 'true' : 'false'}">
             <div class="playground-card-meta">
                 <span class="playground-card-tag">${exp.tag}</span>
                 <span class="playground-card-idx">EXP-${String(idx + 1).padStart(2, '0')}</span>
@@ -167,6 +187,12 @@ function renderPlaygroundGrid() {
             <div class="playground-card-footer">
                 <span class="playground-category-pill">${exp.category}</span>
                 <div class="playground-card-actions">
+                    ${exp.openInNewTab ? `
+                    <button class="playground-launch-btn" data-file="${exp.file}" data-title="${exp.title}" data-open-newtab="true" aria-label="Open ${exp.title} in full-screen tab">
+                        <span>OPEN FULL LAB</span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                    </button>
+                    ` : `
                     <button class="playground-open-tab-btn" data-file="${exp.file}" data-title="${exp.title}" title="Open in new tab" aria-label="Open ${exp.title} in new tab">
                         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
                         <span>NEW TAB</span>
@@ -175,6 +201,7 @@ function renderPlaygroundGrid() {
                         <span>RUN EXPERIMENT</span>
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
                     </button>
+                    `}
                 </div>
             </div>
         </div>
@@ -191,6 +218,12 @@ function renderPlaygroundGrid() {
             // Prevent opening modal if new tab button was clicked
             if (e.target.closest('.playground-open-tab-btn')) return;
             const file = card.dataset.simFile;
+            if (card.dataset.openNewtab === 'true') {
+                if (file) {
+                    window.open(file, '_blank', 'noopener');
+                }
+                return;
+            }
             const title = card.querySelector('.playground-card-title')?.textContent || 'Simulation';
             openSimulationModal(file, title);
         });
